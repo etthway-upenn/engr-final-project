@@ -1,174 +1,278 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NeuroDecode - Final Demo</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroDecode - Final Demo</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<p>
-  <a href="index.html">Overview</a> |
-  <a href="components.html">Components</a> |
-  <a href="demo.html">Final demo</a>
-</p>
+    <h1>Final Demonstration</h1>
+    <p>NeuroDecode | Ethan Thway</p>
 
-<h1>Final Demonstration</h1>
+    <nav>
+        <a href="index.html">Overview</a> |
+        <a href="components.html">Demonstration of Components</a> |
+        <a href="demo.html">Final Demo</a>
+    </nav>
 
-<h2>Project Objective</h2>
+    <hr>
 
-<p>
-  The objective of NeuroDecode was to develop a Python
-  program capable of processing EEG recordings and
-  identifying differences in brain activity during
-  imagined left- and right-hand movements.
-</p>
+    <h2>Project Objective</h2>
 
-<h2>Hypothesis</h2>
+    <p>
+        The objective of NeuroDecode was to investigate
+        whether EEG activity differs between imagined
+        left- and right-hand movements and whether these
+        differences can be used to predict motor imagery
+        through machine learning.
+    </p>
 
-<p>
-  Because motor control is predominantly contralateral,
-  I hypothesized that mu and beta power would be lower
-  at the C3 electrode during right-hand motor imagery
-  and lower at the C4 electrode during left-hand
-  motor imagery.
-</p>
+    <h2>Hypothesis</h2>
 
-<h2>How the Program Works</h2>
+    <p>
+        Because motor control is predominantly contralateral,
+        I hypothesized that right-hand motor imagery would
+        be associated with lower mu and beta band power
+        at electrode C3, while left-hand motor imagery
+        would be associated with lower power at electrode C4,
+        relative to imagery of the opposite hand.
+    </p>
 
-<p>
-  The final program processes three EEG recordings
-  from a single participant in the PhysioNet EEG
-  Motor Movement/Imagery Dataset.
-</p>
+    <p>
+        I also hypothesized that these differences in
+        EEG band power could provide useful features
+        for a machine learning classifier.
+    </p>
 
-<ol>
-  <li>Load EEG recordings from EDF files.</li>
-  <li>Identify left- and right-hand motor imagery events.</li>
-  <li>Isolate mu and beta frequency bands.</li>
-  <li>Extract individual four-second motor imagery trials.</li>
-  <li>Calculate EEG power at the C3 and C4 electrodes.</li>
-  <li>Compare and visualize average power between tasks.</li>
-</ol>
+    <h2>How the Program Works</h2>
 
-<p>
-  A total of 45 motor imagery trials were analyzed,
-  consisting of 23 left-hand trials and 22 right-hand
-  trials across Runs 4, 8, and 12.
-</p>
+    <ol>
+        <li>Load EEG recordings from PhysioNet.</li>
+        <li>Identify left- and right-hand motor imagery events.</li>
+        <li>Filter EEG signals into mu and beta frequency bands.</li>
+        <li>Extract individual motor imagery trials.</li>
+        <li>Calculate band power at electrodes C3 and C4.</li>
+        <li>Compare average power between motor imagery tasks.</li>
+        <li>Train a logistic regression classifier using gradient descent.</li>
+        <li>Predict motor imagery labels on unseen trials.</li>
+        <li>Evaluate classification accuracy against a baseline.</li>
+    </ol>
 
-<h2>Final Results</h2>
+    <p>
+        The program analyzed 45 motor imagery trials
+        from three recordings of one participant:
+        23 left-hand trials and 22 right-hand trials.
+    </p>
 
-<img src="media/final_results.png"
-     alt="Mean mu and beta EEG power at C3 and C4 during motor imagery"
-     width="850" style="max-width:100%;">
+    <h2>Result 1: EEG Band Power Analysis</h2>
 
-<p>
-  <i>
-    Figure 1. Average mu and beta power at the C3 and
-    C4 electrodes during left- and right-hand motor
-    imagery across 45 trials.
-  </i>
-</p>
+    <img src="media/final_results.png"
+         alt="Average EEG band power during motor imagery"
+         width="850" style="max-width:100%;">
 
-<h2>Interpretation</h2>
+    <p>
+        Figure 1. Average mu and beta band power at
+        electrodes C3 and C4 during left- and right-hand
+        motor imagery.
+    </p>
 
-<p>
-  The results showed a consistent pattern across both
-  frequency bands. At the C3 electrode, located over
-  the left sensorimotor region, mu and beta power were
-  lower during right-hand motor imagery. At the C4
-  electrode, located over the right sensorimotor
-  region, both frequency bands exhibited lower power
-  during left-hand motor imagery.
-</p>
+    <p>
+        Both mu and beta band power at C3 were lower
+        during right-hand imagery than during left-hand
+        imagery. Similarly, both frequency bands at C4
+        exhibited lower power during left-hand imagery
+        than during right-hand imagery.
+    </p>
 
-<p>
-  These findings support my original hypothesis and
-  are consistent with the contralateral organization
-  of the motor system. The observed differences are
-  also consistent with the expected suppression of
-  sensorimotor oscillations during motor imagery.
-</p>
+    <p>
+        These observations are consistent with the
+        contralateral organization of the motor system
+        and expected changes in sensorimotor oscillations
+        during motor imagery. However, statistical
+        significance was not evaluated.
+    </p>
 
-<h2>Limitations</h2>
+    <h2>Result 2: Machine Learning Training</h2>
 
-<ul>
-  <li>
-    The analysis was limited to recordings from
-    a single participant.
-  </li>
-  <li>
-    EEG power was compared between motor imagery
-    tasks rather than against a resting baseline.
-  </li>
-  <li>
-    Statistical tests were not performed, so the
-    significance of the observed differences
-    cannot be determined.
-  </li>
-  <li>
-    Physiological artifacts may have influenced
-    the recorded EEG signals.
-  </li>
-</ul>
+    <p>
+        A logistic regression classifier was implemented
+        from scratch using NumPy. The model used four
+        EEG band power features to predict whether
+        the participant was imagining a left- or
+        right-hand movement.
+    </p>
 
-<h2>Future Directions</h2>
+    <p>
+        The model was trained on 30 trials from runs
+        4 and 8 and evaluated on 15 previously unseen
+        trials from run 12.
+    </p>
 
-<p>
-  Future versions of NeuroDecode could incorporate
-  recordings from additional participants, artifact
-  removal, baseline normalization, and statistical
-  analysis.
-</p>
+    <img src="media/training_loss.png"
+         alt="Training loss during gradient descent"
+         width="800" style="max-width:100%;">
 
-<p>
-  Machine learning could also be implemented to
-  investigate whether EEG power measurements can
-  reliably distinguish between imagined left- and
-  right-hand movements. This would represent a
-  further step toward developing motor imagery-based
-  brain-computer interfaces.
-</p>
+    <p>
+        Figure 2. Binary cross-entropy loss during
+        1,000 iterations of gradient descent.
+    </p>
 
-<h2>Conclusion</h2>
+    <p>
+        The training loss decreased as the model
+        adjusted its weights and bias, demonstrating
+        that the optimization algorithm improved
+        the model's fit to the training data.
+    </p>
 
-<p>
-  NeuroDecode successfully demonstrates how Python
-  can be used to process, analyze, and visualize
-  neural signals associated with motor imagery.
-  The observed differences in EEG power illustrate
-  how computational neuroscience can be used to
-  investigate motor-related brain activity and
-  provide a foundation for future applications
-  in neuroengineering and brain-computer interfaces.
-</p>
+    <h2>Result 3: Motor Imagery Predictions</h2>
 
-<h2>Source Code and Dataset</h2>
+    <img src="media/predictions.png"
+         alt="Actual and predicted motor imagery labels"
+         width="750" style="max-width:100%;">
 
-<p>
-  <a href="code/NeuroDecode_Final.ipynb">
-    NeuroDecode Python Notebook
-  </a>
-</p>
+    <p>
+        Figure 3. Actual and predicted motor imagery
+        labels for the 15 testing trials.
+    </p>
 
-<p>
-  <a href="https://physionet.org/content/eegmmidb/1.0.0/">
-    PhysioNet EEG Motor Movement/Imagery Dataset
-  </a>
-</p>
+    <p>
+        The classifier correctly predicted 7 out of
+        15 testing trials.
+    </p>
 
-<h2>Reference</h2>
+    <h2>Result 4: Classification Accuracy</h2>
 
-<p>
-  Schalk, G., McFarland, D. J., Hinterberger, T.,
-  Birbaumer, N., and Wolpaw, J. R. (2004).
-  BCI2000: A general-purpose brain-computer
-  interface (BCI) system.
-  <i>IEEE Transactions on Biomedical Engineering,
-  51</i>(6), 1034-1043.
-</p>
+    <img src="media/classification_results.png"
+         alt="Comparison of classification accuracies"
+         width="750" style="max-width:100%;">
+
+    <p>
+        Figure 4. Comparison of training accuracy,
+        testing accuracy, and majority-class baseline.
+    </p>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Evaluation</th>
+            <th>Accuracy</th>
+        </tr>
+        <tr>
+            <td>Training Accuracy</td>
+            <td>73.33%</td>
+        </tr>
+        <tr>
+            <td>Testing Accuracy</td>
+            <td>46.67%</td>
+        </tr>
+        <tr>
+            <td>Majority-Class Baseline</td>
+            <td>46.67%</td>
+        </tr>
+    </table>
+
+    <h2>Interpretation</h2>
+
+    <p>
+        Although the classifier achieved a training
+        accuracy of 73.33%, its testing accuracy
+        was only 46.67%, which matched the majority-class
+        baseline. Therefore, the model did not demonstrate
+        reliable classification of unseen motor imagery trials.
+    </p>
+
+    <p>
+        The difference between training and testing
+        accuracy suggests possible overfitting or
+        variability between EEG recordings. The small
+        dataset and limited number of input features
+        may have contributed to this result.
+    </p>
+
+    <p>
+        These findings illustrate an important challenge
+        in brain-computer interface development:
+        observable differences in neural activity do
+        not necessarily translate into reliable
+        predictions of individual motor intentions.
+    </p>
+
+    <h2>Limitations</h2>
+
+    <ul>
+        <li>Only one participant was analyzed.</li>
+        <li>The dataset contained only 45 motor imagery trials.</li>
+        <li>Only two EEG electrodes and four features were used.</li>
+        <li>EEG recordings may contain physiological artifacts.</li>
+        <li>Band power was not normalized to a resting baseline.</li>
+        <li>Statistical significance was not evaluated.</li>
+        <li>The classifier did not outperform the baseline.</li>
+    </ul>
+
+    <h2>Future Directions</h2>
+
+    <ul>
+        <li>Analyze EEG recordings from additional participants.</li>
+        <li>Increase the number of training trials.</li>
+        <li>Incorporate additional EEG electrodes.</li>
+        <li>Improve artifact removal and signal preprocessing.</li>
+        <li>Normalize band power relative to resting activity.</li>
+        <li>Explore spatial filtering methods such as
+            Common Spatial Patterns (CSP).</li>
+        <li>Compare alternative machine learning algorithms.</li>
+    </ul>
+
+    <h2>Conclusion</h2>
+
+    <p>
+        NeuroDecode successfully demonstrates a complete
+        EEG analysis and machine learning pipeline,
+        beginning with raw neural recordings and ending
+        with motor imagery predictions.
+    </p>
+
+    <p>
+        Although the machine learning model did not
+        reliably distinguish between left- and right-hand
+        imagery on unseen data, the project identified
+        EEG patterns consistent with contralateral
+        motor organization and demonstrated the
+        computational principles underlying neural decoding.
+    </p>
+
+    <p>
+        This project provides a foundation for further
+        exploration of brain-computer interfaces,
+        neuroprosthetics, and neural engineering.
+    </p>
+
+    <h2>Source Code and Dataset</h2>
+
+    <p>
+        <a href="https://github.com/etthway-upenn/engr-final-project/blob/main/code/NeuralDecode_Final.ipynb">
+            View Python Notebook
+        </a>
+    </p>
+
+    <p>
+        <a href="https://physionet.org/content/eegmmidb/1.0.0/">
+            EEG Motor Movement/Imagery Dataset
+        </a>
+    </p>
+
+    <h2>Reference</h2>
+
+    <p>
+        Schalk, G., McFarland, D. J., Hinterberger, T.,
+        Birbaumer, N., &amp; Wolpaw, J. R. (2004).
+        BCI2000: A general-purpose brain-computer
+        interface (BCI) system. IEEE Transactions on
+        Biomedical Engineering, 51(6), 1034-1043.
+    </p>
+
+    <p><a href="index.html">Return to Overview</a></p>
 
 </body>
 </html>
