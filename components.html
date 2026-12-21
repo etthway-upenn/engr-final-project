@@ -3,27 +3,201 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Hover: Components</title>
+  <title>NeuroDecode - Components</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<p><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></p>
+<p>
+  <a href="index.html">Overview</a> |
+  <a href="components.html">Components</a> |
+  <a href="demo.html">Final demo</a>
+</p>
 
-<h1>Components</h1>
+<h1>Demonstration of Components</h1>
 
-<h2>Potentiometer angle sensor</h2>
+<p>
+  NeuroDecode consists of several computational components
+  that work together to process EEG recordings and compare
+  brain activity during motor imagery.
+</p>
 
-<p>A potentiometer at the pivot measures the arm's angle. The Pico reads it on pin GP26 as a number from 0 to 65535. We recorded the reading with the arm at 0 and at 90 degrees, and convert between the two. To test it, we held the arm at -60, 0, and 60 degrees and checked the angle printed in Thonny.</p>
+<h2>1. EEG Dataset and Data Acquisition</h2>
 
-<img src="media/pot-mount.jpg" alt="The stand clamped under a lab bench with the arm hanging free." width="300">
-<img src="media/pot-wire-signal.jpg" alt="A jumper from the potentiometer's center pin to GP26." width="300">
+<p>
+  Rather than collecting EEG data using physical sensors,
+  I used the publicly available EEG Motor Movement/Imagery
+  Dataset from PhysioNet.
+</p>
 
-<h2>Transistor switch</h2>
+<p>
+  The project uses recordings from Subject 1, specifically
+  Runs 4, 8, and 12, which contain imagined left- and
+  right-hand movements. Each recording contains 64 EEG
+  channels sampled at 160 Hz.
+</p>
 
-<p>The motor needs more current than a Pico pin can supply, so a transistor switches it on and off for the Pico. We tested the transistor on an LED first: the LED blinks once a second, driven only through the transistor.</p>
+<p>
+  I used the MNE-Python library to load the EEG recordings
+  from EDF files and visualize electrical activity from
+  the C3, Cz, and C4 electrodes.
+</p>
 
-<img src="media/transistor-step3-led.jpg" alt="The transistor test circuit, with the LED between the emitter and the negative rail." width="400">
+<img src="media/raw_eeg.png"
+     alt="Raw EEG signals from C3, Cz and C4"
+     width="750" style="max-width:100%;">
+
+<p><i>Figure 1. Raw EEG signals recorded from sensorimotor electrodes.</i></p>
+
+<p>
+  Dataset:
+  <a href="https://physionet.org/content/eegmmidb/1.0.0/">
+    PhysioNet EEG Motor Movement/Imagery Dataset
+  </a>
+</p>
+
+<h2>2. Event Identification</h2>
+
+<p>
+  Each EEG recording contains annotations indicating
+  when the participant was instructed to rest or imagine
+  moving their left or right hand.
+</p>
+
+<ul>
+  <li>T0: Rest</li>
+  <li>T1: Left-hand motor imagery</li>
+  <li>T2: Right-hand motor imagery</li>
+</ul>
+
+<p>
+  Using MNE-Python, I extracted these annotations and
+  visualized their timing throughout the recording.
+  This allowed me to identify the portions of the EEG
+  signal associated with each task.
+</p>
+
+<img src="media/events.png"
+     alt="Motor imagery event timeline"
+     width="750" style="max-width:100%;">
+
+<p><i>Figure 2. Timing of rest and motor imagery events in Run 4.</i></p>
+
+<h2>3. EEG Signal Filtering</h2>
+
+<p>
+  Raw EEG recordings contain electrical activity across
+  many different frequencies. I applied band-pass filters
+  to isolate two frequency bands associated with
+  sensorimotor activity.
+</p>
+
+<ul>
+  <li>Mu band: 8-13 Hz</li>
+  <li>Beta band: 13-30 Hz</li>
+</ul>
+
+<p>
+  Activity in these frequency bands can change during
+  both physical and imagined movements. Isolating these
+  frequencies allows the program to investigate
+  motor-related oscillatory activity.
+</p>
+
+<img src="media/filtered_eeg.png"
+     alt="Raw EEG compared with mu and beta filtered signals"
+     width="750" style="max-width:100%;">
+
+<p><i>Figure 3. Comparison of raw, mu-filtered, and beta-filtered EEG signals.</i></p>
+
+<h2>4. Epoching and Electrode Selection</h2>
+
+<p>
+  Epoching is the process of dividing a continuous EEG
+  recording into smaller segments associated with
+  individual events.
+</p>
+
+<p>
+  I extracted four-second segments following the onset
+  of each motor imagery event and selected two electrodes
+  located over the sensorimotor regions of the scalp:
+</p>
+
+<ul>
+  <li>C3: Over the left sensorimotor region.</li>
+  <li>C4: Over the right sensorimotor region.</li>
+</ul>
+
+<p>
+  Because motor control is predominantly contralateral,
+  these electrodes are useful for investigating differences
+  between imagined left- and right-hand movements.
+</p>
+
+<img src="media/epochs.png"
+     alt="Motor imagery trial counts and EEG data dimensions"
+     width="650" style="max-width:100%;">
+
+<p><i>Figure 4. Successful extraction of individual motor imagery trials from Run 4.</i></p>
+
+<h2>5. EEG Power Calculation</h2>
+
+<p>
+  Using NumPy, I calculated the average squared voltage
+  of each filtered EEG signal to estimate its power
+  in microvolts squared.
+</p>
+
+<p>
+  Four measurements were calculated for each trial:
+</p>
+
+<ul>
+  <li>C3 mu power</li>
+  <li>C4 mu power</li>
+  <li>C3 beta power</li>
+  <li>C4 beta power</li>
+</ul>
+
+<p>
+  These measurements were organized into a Pandas
+  DataFrame along with the corresponding motor imagery
+  task. The same process was repeated across all three
+  recordings.
+</p>
+
+<img src="media/power_features.png"
+     alt="Table of calculated EEG power measurements"
+     width="750" style="max-width:100%;">
+
+<p><i>Figure 5. Calculated EEG power measurements for individual trials in Run 4.</i></p>
+
+<h2>6. Python Libraries</h2>
+
+<ul>
+  <li><b>MNE-Python:</b> EEG acquisition, filtering, and epoching.</li>
+  <li><b>NumPy:</b> Numerical calculations and signal power estimation.</li>
+  <li><b>Pandas:</b> Organization and comparison of EEG measurements.</li>
+  <li><b>Matplotlib:</b> Visualization of EEG signals and final results.</li>
+</ul>
+
+<h2>Source Code</h2>
+
+<p>
+  The complete Python implementation is available in
+  the Jupyter notebook linked below.
+</p>
+
+<p>
+  <a href="code/NeuroDecode_Final.ipynb">
+    View NeuroDecode Python Notebook
+  </a>
+</p>
+
+<p>
+  <a href="demo.html">Continue to Final Demo</a>
+</p>
 
 </body>
 </html>
