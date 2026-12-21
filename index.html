@@ -3,24 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Team Hover</title>
+  <title>NeuroDecode</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<p><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></p>
+<p>
+  <a href="index.html">Overview</a> |
+  <a href="components.html">Components</a> |
+  <a href="demo.html">Final demo</a>
+</p>
 
-<h1>Team Hover</h1>
+<h1>NeuroDecode</h1>
+<h2>Visualizing Brain Activity During Motor Imagery</h2>
 
-<p>We put a small fan on the end of a pivoting arm and programmed a Raspberry Pi Pico to hold the arm at an angle we choose.</p>
+<p>ENGR 1050 Final Project | Ethan Thway</p>
+
+<p>
+  Motor imagery is the mental simulation of movement
+  without physically performing the movement.
+  NeuroDecode uses Python and publicly available
+  electroencephalography (EEG) recordings to investigate
+  brain activity during imagined left- and right-hand movements.
+</p>
 
 <ul>
-  <li><b>Goal:</b> make the arm lift itself to 45 degrees and hover there.</li>
-  <li><b>What we achieved:</b> the arm lifts itself and hovers a few degrees below 45 degrees.</li>
+  <li>
+    <b>Goal:</b> Develop a Python program to process EEG
+    recordings and investigate differences in sensorimotor
+    brain activity during left- and right-hand motor imagery.
+  </li>
+  <li>
+    <b>What I achieved:</b> Successfully processed 45 motor
+    imagery trials across three recordings, isolated mu
+    and beta frequency bands, calculated EEG power, and
+    visualized differences between motor imagery tasks.
+  </li>
 </ul>
 
-<!-- To add a photo, upload it to the media folder and put its name in src. -->
-<img src="media/rig.jpg" alt="The end of the arm, with a small motor and a red propeller." width="470">
+<h2>Project Results</h2>
+
+<img src="media/final_results.png"
+     alt="Comparison of EEG power during left- and right-hand motor imagery"
+     width="700"
+     style="max-width:100%;">
+
+<h2>Neuroscience and Engineering</h2>
+
+<p>
+  This project explores how computational tools can be
+  used to analyze neural signals. Understanding these
+  signals is an important step toward developing
+  brain-computer interfaces and neural prosthetics.
+</p>
+
+<p>
+  <a href="code/NeuroDecode_Final.ipynb">View Python Notebook</a>
+</p>
 
 </body>
 </html>
