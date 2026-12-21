@@ -1,203 +1,272 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NeuroDecode - Components</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroDecode - Components</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<p>
-  <a href="index.html">Overview</a> |
-  <a href="components.html">Components</a> |
-  <a href="demo.html">Final demo</a>
-</p>
+    <h1>Demonstration of Components</h1>
+    <p>NeuroDecode | Ethan Thway</p>
 
-<h1>Demonstration of Components</h1>
+    <nav>
+        <a href="index.html">Overview</a> |
+        <a href="components.html">Demonstration of Components</a> |
+        <a href="demo.html">Final Demo</a>
+    </nav>
 
-<p>
-  NeuroDecode consists of several computational components
-  that work together to process EEG recordings and compare
-  brain activity during motor imagery.
-</p>
+    <hr>
 
-<h2>1. EEG Dataset and Data Acquisition</h2>
+    <h2>1. EEG Dataset and Data Acquisition</h2>
 
-<p>
-  Rather than collecting EEG data using physical sensors,
-  I used the publicly available EEG Motor Movement/Imagery
-  Dataset from PhysioNet.
-</p>
+    <p>
+        This project uses the publicly available EEG Motor
+        Movement/Imagery Dataset from PhysioNet. The dataset
+        contains EEG recordings from participants performing
+        real and imagined movements.
+    </p>
 
-<p>
-  The project uses recordings from Subject 1, specifically
-  Runs 4, 8, and 12, which contain imagined left- and
-  right-hand movements. Each recording contains 64 EEG
-  channels sampled at 160 Hz.
-</p>
+    <p>
+        I selected three motor imagery recording runs
+        (4, 8, and 12) from Subject 1. Each recording contains
+        64 EEG channels sampled at 160 Hz. The MNE-Python
+        library was used to load and examine the recordings.
+    </p>
 
-<p>
-  I used the MNE-Python library to load the EEG recordings
-  from EDF files and visualize electrical activity from
-  the C3, Cz, and C4 electrodes.
-</p>
+    <img src="media/raw_eeg.png"
+         alt="Raw EEG signals"
+         width="850" style="max-width:100%;">
 
-<img src="media/raw_eeg.png"
-     alt="Raw EEG signals from C3, Cz and C4"
-     width="750" style="max-width:100%;">
+    <p>
+        Figure 1. Raw EEG signals from electrodes C3, Cz,
+        and C4, located over the sensorimotor region.
+    </p>
 
-<p><i>Figure 1. Raw EEG signals recorded from sensorimotor electrodes.</i></p>
+    <h2>2. Event Identification</h2>
 
-<p>
-  Dataset:
-  <a href="https://physionet.org/content/eegmmidb/1.0.0/">
-    PhysioNet EEG Motor Movement/Imagery Dataset
-  </a>
-</p>
+    <p>
+        Each EEG recording contains annotations identifying
+        when the participant was resting or imagining
+        a particular hand movement.
+    </p>
 
-<h2>2. Event Identification</h2>
+    <ul>
+        <li>T0: Rest</li>
+        <li>T1: Left-hand motor imagery</li>
+        <li>T2: Right-hand motor imagery</li>
+    </ul>
 
-<p>
-  Each EEG recording contains annotations indicating
-  when the participant was instructed to rest or imagine
-  moving their left or right hand.
-</p>
+    <p>
+        These annotations were converted into events using
+        MNE-Python, allowing the program to identify the
+        timing and type of each motor imagery trial.
+    </p>
 
-<ul>
-  <li>T0: Rest</li>
-  <li>T1: Left-hand motor imagery</li>
-  <li>T2: Right-hand motor imagery</li>
-</ul>
+    <img src="media/events.png"
+         alt="EEG event timeline"
+         width="850" style="max-width:100%;">
 
-<p>
-  Using MNE-Python, I extracted these annotations and
-  visualized their timing throughout the recording.
-  This allowed me to identify the portions of the EEG
-  signal associated with each task.
-</p>
+    <p>Figure 2. Timeline of annotated EEG events.</p>
 
-<img src="media/events.png"
-     alt="Motor imagery event timeline"
-     width="750" style="max-width:100%;">
+    <h2>3. Signal Filtering</h2>
 
-<p><i>Figure 2. Timing of rest and motor imagery events in Run 4.</i></p>
+    <p>
+        EEG recordings contain activity across many
+        frequencies. I used band-pass filters to isolate
+        two frequency bands associated with motor activity:
+    </p>
 
-<h2>3. EEG Signal Filtering</h2>
+    <ul>
+        <li>Mu band: 8-13 Hz</li>
+        <li>Beta band: 13-30 Hz</li>
+    </ul>
 
-<p>
-  Raw EEG recordings contain electrical activity across
-  many different frequencies. I applied band-pass filters
-  to isolate two frequency bands associated with
-  sensorimotor activity.
-</p>
+    <p>
+        Activity in these frequency bands can change during
+        movement and motor imagery. Filtering allows these
+        components of the EEG signal to be examined separately.
+    </p>
 
-<ul>
-  <li>Mu band: 8-13 Hz</li>
-  <li>Beta band: 13-30 Hz</li>
-</ul>
+    <img src="media/filtered_eeg.png"
+         alt="Raw and filtered EEG signals"
+         width="850" style="max-width:100%;">
 
-<p>
-  Activity in these frequency bands can change during
-  both physical and imagined movements. Isolating these
-  frequencies allows the program to investigate
-  motor-related oscillatory activity.
-</p>
+    <p>
+        Figure 3. Comparison of raw EEG and EEG filtered
+        into the mu and beta frequency bands.
+    </p>
 
-<img src="media/filtered_eeg.png"
-     alt="Raw EEG compared with mu and beta filtered signals"
-     width="750" style="max-width:100%;">
+    <h2>4. Epoching</h2>
 
-<p><i>Figure 3. Comparison of raw, mu-filtered, and beta-filtered EEG signals.</i></p>
+    <p>
+        The continuous EEG recordings were divided into
+        four-second trials, known as epochs, corresponding
+        to individual motor imagery events.
+    </p>
 
-<h2>4. Epoching and Electrode Selection</h2>
+    <p>
+        I focused on electrodes C3 and C4 because they
+        are positioned over the left and right sensorimotor
+        regions, respectively.
+    </p>
 
-<p>
-  Epoching is the process of dividing a continuous EEG
-  recording into smaller segments associated with
-  individual events.
-</p>
+    <img src="media/epochs.png"
+         alt="Individual motor imagery EEG epochs"
+         width="850" style="max-width:100%;">
 
-<p>
-  I extracted four-second segments following the onset
-  of each motor imagery event and selected two electrodes
-  located over the sensorimotor regions of the scalp:
-</p>
+    <p>
+        Figure 4. EEG activity extracted from individual
+        motor imagery trials.
+    </p>
 
-<ul>
-  <li>C3: Over the left sensorimotor region.</li>
-  <li>C4: Over the right sensorimotor region.</li>
-</ul>
+    <h2>5. Feature Extraction</h2>
 
-<p>
-  Because motor control is predominantly contralateral,
-  these electrodes are useful for investigating differences
-  between imagined left- and right-hand movements.
-</p>
+    <p>
+        To convert the EEG signals into numerical features,
+        I calculated the average squared amplitude of each
+        filtered signal using NumPy. This provides an
+        estimate of band power in microvolts squared.
+    </p>
 
-<img src="media/epochs.png"
-     alt="Motor imagery trial counts and EEG data dimensions"
-     width="650" style="max-width:100%;">
+    <p>Four features were extracted from each trial:</p>
 
-<p><i>Figure 4. Successful extraction of individual motor imagery trials from Run 4.</i></p>
+    <ul>
+        <li>C3 mu band power</li>
+        <li>C4 mu band power</li>
+        <li>C3 beta band power</li>
+        <li>C4 beta band power</li>
+    </ul>
 
-<h2>5. EEG Power Calculation</h2>
+    <p>
+        These features were organized into a Pandas DataFrame
+        along with the corresponding motor imagery task.
+        A total of 45 trials were collected across the
+        three recordings.
+    </p>
 
-<p>
-  Using NumPy, I calculated the average squared voltage
-  of each filtered EEG signal to estimate its power
-  in microvolts squared.
-</p>
+    <img src="media/power_features.png"
+         alt="Extracted EEG power features"
+         width="850" style="max-width:100%;">
 
-<p>
-  Four measurements were calculated for each trial:
-</p>
+    <p>Figure 5. Table of extracted EEG band power features.</p>
 
-<ul>
-  <li>C3 mu power</li>
-  <li>C4 mu power</li>
-  <li>C3 beta power</li>
-  <li>C4 beta power</li>
-</ul>
+    <h2>6. Machine Learning Data Preparation</h2>
 
-<p>
-  These measurements were organized into a Pandas
-  DataFrame along with the corresponding motor imagery
-  task. The same process was repeated across all three
-  recordings.
-</p>
+    <p>
+        The extracted EEG features were used as inputs
+        for a binary classification model that attempts
+        to predict left- or right-hand motor imagery.
+    </p>
 
-<img src="media/power_features.png"
-     alt="Table of calculated EEG power measurements"
-     width="750" style="max-width:100%;">
+    <ul>
+        <li>Training data: Runs 4 and 8 (30 trials)</li>
+        <li>Testing data: Run 12 (15 trials)</li>
+        <li>Input: Four EEG band power features</li>
+        <li>Output: Left hand (0) or right hand (1)</li>
+    </ul>
 
-<p><i>Figure 5. Calculated EEG power measurements for individual trials in Run 4.</i></p>
+    <p>
+        The features were standardized using the mean and
+        standard deviation of the training data. The same
+        transformation was applied to the testing data
+        to prevent information from the test set from
+        influencing model training.
+    </p>
 
-<h2>6. Python Libraries</h2>
+    <h2>7. Logistic Regression and Gradient Descent</h2>
 
-<ul>
-  <li><b>MNE-Python:</b> EEG acquisition, filtering, and epoching.</li>
-  <li><b>NumPy:</b> Numerical calculations and signal power estimation.</li>
-  <li><b>Pandas:</b> Organization and comparison of EEG measurements.</li>
-  <li><b>Matplotlib:</b> Visualization of EEG signals and final results.</li>
-</ul>
+    <p>
+        I implemented a logistic regression classifier
+        from scratch using Python and NumPy. The model
+        assigns a weight to each EEG feature and uses
+        a sigmoid function to calculate the probability
+        of right-hand motor imagery.
+    </p>
 
-<h2>Source Code</h2>
+    <p>
+        Gradient descent was used to adjust the model
+        weights and bias over 1,000 iterations with a
+        learning rate of 0.1. Binary cross-entropy was
+        used as the loss function.
+    </p>
 
-<p>
-  The complete Python implementation is available in
-  the Jupyter notebook linked below.
-</p>
+    <img src="media/training_loss.png"
+         alt="Logistic regression training loss"
+         width="800" style="max-width:100%;">
 
-<p>
-  <a href="code/NeuroDecode_Final.ipynb">
-    View NeuroDecode Python Notebook
-  </a>
-</p>
+    <p>
+        Figure 6. Training loss over successive gradient
+        descent iterations. A decreasing loss indicates
+        that the model is improving its fit to the
+        training data.
+    </p>
 
-<p>
-  <a href="demo.html">Continue to Final Demo</a>
-</p>
+    <h2>8. Model Prediction and Evaluation</h2>
+
+    <p>
+        After training, the model was evaluated using
+        15 motor imagery trials from a recording that
+        was not used during training.
+    </p>
+
+    <p>
+        The predicted motor imagery labels were compared
+        with the actual labels to determine classification
+        accuracy.
+    </p>
+
+    <img src="media/predictions.png"
+         alt="Actual and predicted motor imagery labels"
+         width="750" style="max-width:100%;">
+
+    <p>
+        Figure 7. Comparison of actual and predicted
+        motor imagery tasks for individual testing trials.
+    </p>
+
+    <img src="media/classification_results.png"
+         alt="Training, testing, and baseline accuracy"
+         width="750" style="max-width:100%;">
+
+    <p>
+        Figure 8. Comparison of training accuracy,
+        testing accuracy, and majority-class baseline
+        accuracy.
+    </p>
+
+    <h2>9. Python Libraries</h2>
+
+    <ul>
+        <li><strong>MNE-Python:</strong> EEG loading,
+            filtering, event identification, and epoching.</li>
+        <li><strong>NumPy:</strong> Numerical calculations,
+            feature extraction, and machine learning.</li>
+        <li><strong>Pandas:</strong> Organizing EEG features
+            and classification results.</li>
+        <li><strong>Matplotlib:</strong> Data visualization
+            and model performance graphs.</li>
+    </ul>
+
+    <h2>Resources</h2>
+
+    <p>
+        <a href="https://physionet.org/content/eegmmidb/1.0.0/">
+            PhysioNet EEG Motor Movement/Imagery Dataset
+        </a>
+    </p>
+
+    <p>
+        <a href="https://github.com/etthway-upenn/engr-final-project/blob/main/code/NeuralDecode_Final.ipynb">
+            View Python Notebook
+        </a>
+    </p>
+
+    <p>
+        <a href="demo.html">Continue to Final Demo</a>
+    </p>
 
 </body>
 </html>
