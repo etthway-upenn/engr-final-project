@@ -1,65 +1,95 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NeuroDecode</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroDecode - Overview</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<p>
-  <a href="index.html">Overview</a> |
-  <a href="components.html">Components</a> |
-  <a href="demo.html">Final demo</a>
-</p>
+    <h1>NeuroDecode</h1>
+    <h2>Decoding Brain Activity During Motor Imagery</h2>
+    <p>ENGR1050 Final Project | Ethan Thway</p>
 
-<h1>NeuroDecode</h1>
-<h2>Visualizing Brain Activity During Motor Imagery</h2>
+    <nav>
+        <a href="index.html">Overview</a> |
+        <a href="components.html">Demonstration of Components</a> |
+        <a href="demo.html">Final Demo</a>
+    </nav>
 
-<p>ENGR 1050 Final Project | Ethan Thway</p>
+    <hr>
 
-<p>
-  Motor imagery is the mental simulation of movement
-  without physically performing the movement.
-  NeuroDecode uses Python and publicly available
-  electroencephalography (EEG) recordings to investigate
-  brain activity during imagined left- and right-hand movements.
-</p>
+    <h2>Project Overview</h2>
 
-<ul>
-  <li>
-    <b>Goal:</b> Develop a Python program to process EEG
-    recordings and investigate differences in sensorimotor
-    brain activity during left- and right-hand motor imagery.
-  </li>
-  <li>
-    <b>What I achieved:</b> Successfully processed 45 motor
-    imagery trials across three recordings, isolated mu
-    and beta frequency bands, calculated EEG power, and
-    visualized differences between motor imagery tasks.
-  </li>
-</ul>
+    <p>
+        NeuroDecode explores how electroencephalography (EEG)
+        recordings can be used to investigate brain activity
+        during imagined hand movements. This project combines
+        neuroscience, Python programming, signal processing,
+        and machine learning to explore the principles behind
+        brain-computer interfaces (BCIs).
+    </p>
 
-<h2>Project Results</h2>
+    <ul>
+        <li>
+            <strong>Project Goal:</strong>
+            Analyze EEG activity during left- and right-hand
+            motor imagery and develop a machine learning model
+            that attempts to distinguish between these two tasks.
+        </li>
 
-<img src="media/final_results.png"
-     alt="Comparison of EEG power during left- and right-hand motor imagery"
-     width="700"
-     style="max-width:100%;">
+        <li>
+            <strong>Project Achievements:</strong>
+            Successfully processed 45 motor imagery trials,
+            identified patterns consistent with contralateral
+            motor cortex organization, and implemented a
+            logistic regression classifier from scratch using
+            Python and NumPy. The model achieved 73.33%
+            training accuracy and 46.67% testing accuracy,
+            matching the majority-class baseline.
+        </li>
+    </ul>
 
-<h2>Neuroscience and Engineering</h2>
+    <h2>EEG Signal Analysis</h2>
 
-<p>
-  This project explores how computational tools can be
-  used to analyze neural signals. Understanding these
-  signals is an important step toward developing
-  brain-computer interfaces and neural prosthetics.
-</p>
+    <img src="media/final_results.png"
+         alt="EEG band power during left and right hand motor imagery"
+         width="800" style="max-width:100%;">
 
-<p>
-  <a href="code/NeuroDecode_Final.ipynb">View Python Notebook</a>
-</p>
+    <h2>Machine Learning Results</h2>
+
+    <img src="media/classification_results.png"
+         alt="Motor imagery classification accuracy"
+         width="700" style="max-width:100%;">
+
+    <h2>Neuroscience and Engineering</h2>
+
+    <p>
+        Brain-computer interfaces attempt to translate neural
+        activity into commands that can control external devices.
+        This project investigates a simplified version of this
+        process by extracting meaningful features from EEG
+        recordings and using them to predict imagined movements.
+        Although the classifier did not outperform the baseline
+        on unseen data, the project demonstrates the fundamental
+        steps involved in neural signal decoding.
+    </p>
+
+    <h2>Source Code</h2>
+
+    <p>
+        <a href="https://github.com/etthway-upenn/engr-final-project/blob/main/code/NeuralDecode_Final.ipynb">
+            View Python Notebook
+        </a>
+    </p>
+
+    <p>
+        <a href="components.html">
+            Continue to Demonstration of Components
+        </a>
+    </p>
 
 </body>
 </html>
